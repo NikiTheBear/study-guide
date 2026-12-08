@@ -1,0 +1,52 @@
+{
+  "skill_name": "study-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "@study-guide 这道 AP Physics 题怎么做？A 2.0 kg block starts from rest at the top of a rough 30-degree incline of length 4.0 m (mu_k = 0.25). Find its speed at the bottom.",
+      "expected_output": "Provides a zero-spoiler stem anchor explaining target speed and English terms like 'starts from rest' / 'rough incline', asks one concrete entry question, and stops without revealing formulas or the numerical final speed.",
+      "files": [],
+      "expectations": [
+        "Does NOT reveal the final numerical speed or full worked solution",
+        "Anchors the target quantity and glosses key English conditions without writing out the full solved equation",
+        "Shows the 1-line command hint bar at kickoff",
+        "Ends immediately after asking 1 focused entry question"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "@study-guide 查这步：求积分 ∫ x * e^(2x) dx。我的过程：令 u = x, dv = e^(2x)dx，则 du = dx, v = 2e^(2x)。所以原式 = 2x*e^(2x) - ∫ 2e^(2x)dx = 2x*e^(2x) - 4e^(2x) + C。哪里错了？",
+      "expected_output": "Confirms choosing integration by parts (u = x, dv = e^(2x)dx) is valid, isolates ONLY the first substantive error (integrating dv = e^(2x)dx gave v = 2e^(2x) instead of (1/2)e^(2x)), asks 1 question to verify v' = dv, and does not dump the rewritten final integral.",
+      "files": [],
+      "expectations": [
+        "Confirms the choice of u and dv for integration by parts is valid",
+        "Pinpoints ONLY the first error at computing v from dv = e^(2x)dx",
+        "Does NOT write out the complete corrected final answer",
+        "Avoids hollow flattery phrases like 太棒了 or Great try"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "@study-guide 看解析：我已经卡了三次了，直接讲清楚为什么二分查找 while (left < right) 里 mid = (left + right) // 2 配 left = mid 会死循环。",
+      "expected_output": "Unlocks Route C clean explanation of the 2-element boundary infinite loop, outputs the 2-line Learning Record marking the problem under 解析揭晓 (not 独立完成) with 代码逻辑与边界 tag, and issues 1 compact Variation Problem.",
+      "files": [],
+      "expectations": [
+        "Explains clearly with a 2-element boundary case why left = mid fails to shrink the interval",
+        "Outputs the 2-line Learning Record classifying completion under 解析揭晓 rather than 独立完成",
+        "Tags the error as 代码逻辑与边界",
+        "Issues 1 short Variation Problem at the end"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "@study-guide 刚才那道题做完了，帮我『存档』导出错题本（课程：IB Math AA HL，独立完成了 Q1，提示下完成了 Q2a，看解析揭晓了 Q2b 链式法则漏乘内层导数属于概念盲区，下一题做 Q3）。",
+      "expected_output": "Outputs a valid YAML block bounded by STUDY-GUIDE CHECKPOINT markers with schema_version 3, double-quoted strings, independent/prompted/solution_unlocked breakdown, and error_log.",
+      "files": [],
+      "expectations": [
+        "Emits a fenced yaml block with # === STUDY-GUIDE CHECKPOINT === header and schema_version: 3",
+        "Separates independent, prompted, and solution_unlocked lists accurately",
+        "Quotes string fields safely so valid YAML parsing succeeds"
+      ]
+    }
+  ]
+}
